@@ -30,9 +30,8 @@ FetchContent_MakeAvailable(
 
 add_subdirectory(common)
 
-# Note: non-active years are not included for more speed
-# add_subdirectory(y2019)
-# add_subdirectory(y2025)
+add_subdirectory(y2019)
+add_subdirectory(y2025)
 add_subdirectory(y2026)
 
 # The targets move to the latest version (or if I'm going back in time, the version I'm currently working on)
