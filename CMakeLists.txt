@@ -20,7 +20,7 @@ FetchContent_Declare(stc
 FetchContent_Declare(
     Catch2
     GIT_REPOSITORY https://github.com/catchorg/Catch2.git
-    GIT_TAG v3.11.0
+    GIT_TAG v3.16.1
 )
 
 FetchContent_MakeAvailable(
@@ -30,18 +30,20 @@ FetchContent_MakeAvailable(
 
 add_subdirectory(common)
 
-add_subdirectory(y2019)
-add_subdirectory(y2025)
+# Note: non-active years are not included for more speed
+# add_subdirectory(y2019)
+# add_subdirectory(y2025)
+add_subdirectory(y2026)
 
 # The targets move to the latest version (or if I'm going back in time, the version I'm currently working on)
 add_custom_target(run
-    COMMAND aoc-2025
-    DEPENDS aoc-2025
-    COMMENT "Run AoC (latest; 2025)")
+    COMMAND aoc-2026
+    DEPENDS aoc-2026
+    COMMENT "Run AoC (latest; 2026)")
 add_custom_target(test
-    COMMAND tests-2025
-    DEPENDS tests-2025
-    COMMENT "Test AoC (latest; 2025)")
+    COMMAND tests-2026
+    DEPENDS tests-2026
+    COMMENT "Test AoC (latest; 2026)")
 add_custom_target(test-common
     COMMAND tests-common
     DEPENDS tests-common

@@ -1,7 +1,7 @@
 #include "Day1.hpp"
 #include "common/loader/Loader.hpp"
 #include <cmath>
-#include <queue>
+#include <deque>
 
 namespace aoc2019 {
 

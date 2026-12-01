@@ -1,0 +1,12 @@
+add_executable(tests-2026
+    src/Day1Tests.cpp
+
+    # Exists to allow for improvements without needing to manually check new answers.
+    # This contains tests against the expected output on the real input.
+    src/RegressionTests.cpp
+)
+
+target_link_libraries(tests-2026 Catch2::Catch2WithMain)
+target_link_libraries(tests-2026 aoc2026src)
+
+# vim:ft=cmake

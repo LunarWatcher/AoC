@@ -2,6 +2,9 @@
 
 #include <common/Day.hpp>
 #include <common/loader/Loader.hpp>
+#include <utility>
+#include <string_view>
+#include <vector>
 
 namespace aoc2025 {
 
