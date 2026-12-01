@@ -8,6 +8,13 @@ tests() {
     "./bin/tests-${UMBRA_DEVENV_ENVIRONMENT}" $@
 }
 
+test-all() {
+    for file in ./bin/tests*; do
+        echo "Running $file"
+        "$file"
+    done
+}
+
 debug() {
     make -j $(nproc) "tests-${UMBRA_DEVENV_ENVIRONMENT}" || return -1
     gdb "./bin/tests-${UMBRA_DEVENV_ENVIRONMENT}" 
