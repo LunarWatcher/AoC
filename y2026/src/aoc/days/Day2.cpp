@@ -34,12 +34,13 @@ uint64_t Day2::getLength(const std::vector<unsigned short>& program) {
     uint64_t position = 0;
 
     for (const auto offset : program) {
-        if (offset <= position % 6) {
+        auto relPosition = position % 6;
+        if (offset <= relPosition) {
             // target is in next block
-            position += 6 - position % 6;
+            position += 6 - relPosition;
         }
 
-        position += offset - position % 6;
+        position += offset - relPosition;
     }
 
     return position;
