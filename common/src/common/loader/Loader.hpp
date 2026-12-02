@@ -320,4 +320,16 @@ T splitLoader(
 
 }
 
+inline std::string loadString(
+    std::filesystem::path& input
+) {
+    std::ifstream f(input);
+    if (!f) {
+        throw std::runtime_error("Failed to find " + input.string());
+    }
+    std::stringstream ss;
+    ss << f.rdbuf();
+    return ss.str();
+}
+
 }
