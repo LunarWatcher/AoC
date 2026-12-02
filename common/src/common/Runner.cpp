@@ -26,14 +26,18 @@ double Runner::runPart(
             << "Day " << std::format("{:>2}", day) << ", part " << (partB ? "B" : "A")
             << " ("
             << GetColourFor{parseTime}
-            << std::format("{:>15.15}", parseTime)
-            << "ms"
+            << std::format(
+                "{:<15}",
+                std::format("{:.15}ms", parseTime)
+            )
             << stc::colour::reset
             << " + "
             << GetColourFor{partTime}
             << stc::colour::use<stc::colour::Typography::BOLD>
-            << std::format("{:>15.15}", partTime)
-            << "ms"
+            << std::format(
+                "{:<15}",
+                std::format("{:.15}ms", partTime)
+            )
             << stc::colour::reset
             << "): ";
 
