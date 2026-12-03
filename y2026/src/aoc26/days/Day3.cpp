@@ -5,7 +5,6 @@ namespace aoc2026 {
 
 void Day3::parse() {
     points = common::Loader::loadMapAsPoints<common::Vec2d>(path, '#');
-    std::cout << points.size() << std::endl;
 }
 
 common::Output Day3::part1() {
