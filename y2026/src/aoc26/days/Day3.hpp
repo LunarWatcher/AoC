@@ -17,9 +17,6 @@ public:
     void parse() override;
     common::Output part1() override;
     common::Output part2() override;
-
-    // Fucked in debug, not in release, and idfk why
-    bool p2borked() override { return true; }
 };
 
 }

@@ -1,5 +1,6 @@
 #include "Day3.hpp"
 #include "common/loader/Loader.hpp"
+#include "common/math/Vec.hpp"
 
 namespace aoc2026 {
 
@@ -37,62 +38,35 @@ common::Output Day3::part1() {
 
 common::Output Day3::part2() {
     uint64_t squares = 0;
+    std::vector<std::unordered_set<common::Vec2d, common::Vec2d::Hash>> visited;
     for (size_t i = 0; i < vecPoints.size() - 1; ++i) {
         auto point = vecPoints.at(i);
-        std::vector<std::pair<std::vector<common::Vec2d>, double /* len */>> possibleSquares;
         for (size_t j = i + 1; j < vecPoints.size(); ++j) {
             auto cornerPoint = vecPoints.at(j);
 
-            for (auto& [arr, len] : possibleSquares) {
-                if (arr.size() == 4) {
-                    continue;
-                }
-                bool hasLegalLength = true;
-
-                int hypCount = 0;
-                for (const auto& it : arr) {
-                    if (
-                        it.euclidiean(cornerPoint) != len
-                    )  {
-                        if (hypCount < 2 && std::abs(
-                            it.euclidiean(cornerPoint) - std::sqrt(2.0 * len * len)
-                            ) < std::numeric_limits<float>::epsilon()) {
-                            ++hypCount;
-                            continue;
-                        }
-                        hasLegalLength = false;
-                        break;
-                    }
-                }
-
-                if (!hasLegalLength) {
-                    continue;
-                }
-
-                auto copy = arr;
-                copy.push_back(cornerPoint);
-
-                possibleSquares.push_back({
-                    copy, len
-                });
+            common::Vec2d diff;
+            if (cornerPoint.x > point.x && cornerPoint.y > point.y) {
+                continue;
             }
 
-            possibleSquares.push_back(
-                {
-                    { point, cornerPoint },
-                    point.euclidiean(cornerPoint)
-                }
-            );
-        }
+            auto ab = cornerPoint.y > point.y ? cornerPoint - point : point - cornerPoint;
+            diff = {
+                ab.y,
+                -ab.x
+            };
 
-        for (auto& [l, _] : possibleSquares) {
-            if (l.size() == 4) {
+            auto c = point + diff;
+            auto d = cornerPoint + diff;
+            std::unordered_set<common::Vec2d, common::Vec2d::Hash> vec {
+                point, cornerPoint, c, d
+            };
+            if (
+                points.contains(point + diff)
+                && points.contains(cornerPoint + diff)
+                && std::find(visited.begin(), visited.end(), vec) == visited.end()
+            ) {
                 ++squares;
-                // std::cout
-                //     << l.at(0) << " "
-                //     << l.at(1) << " "
-                //     << l.at(2) << " "
-                //     << l.at(3) << "\n";
+                visited.push_back(vec);
             }
         }
     }
