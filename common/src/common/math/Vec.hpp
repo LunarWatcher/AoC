@@ -155,12 +155,22 @@ struct Vec2d {
     }
 
     bool operator==(const Vec2d& other) const {
-        return 
+        return
             std::signbit(other.x) == std::signbit(x)
             && std::signbit(other.y) == std::signbit(y)
             && std::abs(x - other.x) < std::numeric_limits<double>::epsilon()
             && std::abs(y - other.y) < std::numeric_limits<double>::epsilon();
     }
+
+    struct Hash {
+        size_t operator() (const Vec2d& vec) const {
+            // Good enough for most my use. The actual vec values are realistically never gonna be high enough or
+            // conflicting enough for this to be an issue
+            size_t out = (size_t) vec.y;
+            out = ((size_t) vec.x) << 32;
+            return out;
+        }
+    };
 };
 
 struct Vec3 {

@@ -4,41 +4,29 @@
 namespace aoc2026 {
 
 void Day3::parse() {
-    points = common::Loader::loadMapAsPoints<common::Vec2d>(path, '#');
+    vecPoints = common::Loader::loadMapAsPoints<common::Vec2d>(path, '#');
+    this->points.insert(
+        vecPoints.begin(), vecPoints.end()
+    );
 }
 
 common::Output Day3::part1() {
     uint64_t squares = 0;
     for (size_t i = 0; i < points.size() - 1; ++i) {
-        auto point = points.at(i);
-        std::vector<std::pair<common::Vec2d, int /* matchCount */>> edgeMatches;
+        auto point = vecPoints.at(i);
         for (size_t j = i + 1; j < points.size(); ++j) {
-            auto cornerPoint = points.at(j);
-            if (point.y == cornerPoint.y) {
-                edgeMatches.push_back({cornerPoint, 2});
+            auto cornerPoint = vecPoints.at(j);
 
-            } else {
-                for (auto& [refPoint, matchCount] : edgeMatches) {
-                    auto len = refPoint.x - point.x;
-                    if (
-                        cornerPoint == common::Vec2d {
-                            point.x, point.y + len
-                        }
-                        || cornerPoint == common::Vec2d {
-                            point.x + len, point.y
-                        }
-                        || cornerPoint == common::Vec2d {
-                            point.x + len, point.y + len
-                        }
-                    ) {
-                        ++matchCount;
-                    }
-                }
+            if (point.y != cornerPoint.y) {
+                continue;
             }
-        }
 
-        for (auto& [_, matchCount] : edgeMatches) {
-            if (matchCount == 4) {
+            auto len = cornerPoint.x - point.x;
+
+            if (
+                points.contains({point.x, point.y + len})
+                && points.contains({cornerPoint.x, point.y + len})
+            ) {
                 ++squares;
             }
         }
@@ -49,11 +37,11 @@ common::Output Day3::part1() {
 
 common::Output Day3::part2() {
     uint64_t squares = 0;
-    for (size_t i = 0; i < points.size() - 1; ++i) {
-        auto point = points.at(i);
+    for (size_t i = 0; i < vecPoints.size() - 1; ++i) {
+        auto point = vecPoints.at(i);
         std::vector<std::pair<std::vector<common::Vec2d>, double /* len */>> possibleSquares;
-        for (size_t j = i + 1; j < points.size(); ++j) {
-            auto cornerPoint = points.at(j);
+        for (size_t j = i + 1; j < vecPoints.size(); ++j) {
+            auto cornerPoint = vecPoints.at(j);
 
             for (auto& [arr, len] : possibleSquares) {
                 if (arr.size() == 4) {
