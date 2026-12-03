@@ -1,6 +1,8 @@
 #pragma once
 
+#include "common/math/Vec.hpp"
 #include <filesystem>
+#include <cstdint>
 #include <fstream>
 #include <functional>
 #include <string>
@@ -330,6 +332,39 @@ inline std::string loadString(
     std::stringstream ss;
     ss << f.rdbuf();
     return ss.str();
+}
+
+template <typename VecType>
+std::vector<VecType> loadMapAsPoints(
+    std::filesystem::path& input,
+    char pointIdentifier
+) {
+    std::ifstream f(input);
+    if (!f) {
+        throw std::runtime_error("Failed to find " + input.string());
+    }
+
+    int64_t y = 0;
+    int64_t x = 0;
+    char ch;
+    std::vector<VecType> points;
+    points.reserve(
+        std::filesystem::file_size(input)
+    );
+    while (f >> std::noskipws >> ch) {
+        if (ch == '\n') {
+            ++y;
+            x = 0;
+        } else {
+            if (ch == pointIdentifier) {
+                points.push_back({
+                    x, y
+                });
+            }
+            ++x;
+        }
+    }
+    return points;
 }
 
 }

@@ -1,7 +1,8 @@
 #include <catch2/catch_test_macros.hpp>
 
-#include "aoc/days/Day1.hpp"
-#include "aoc/days/Day2.hpp"
+#include "aoc26/days/Day1.hpp"
+#include "aoc26/days/Day2.hpp"
+#include "aoc26/days/Day3.hpp"
 
 using namespace aoc2026;
 
@@ -17,4 +18,11 @@ TEST_CASE("Day 2 regression tests", "[Regression]") {
     d.parse();
     REQUIRE(std::get<uint64_t>(d.part1()) == 3690);
     REQUIRE(std::get<uint64_t>(d.part2()) == 6115);
+}
+
+TEST_CASE("Day 3 regression tests", "[Regression]") {
+    Day3 d;
+    d.parse();
+    REQUIRE(std::get<uint64_t>(d.part1()) == 281);
+    // REQUIRE(std::get<uint64_t>(d.part2()) == 6115);
 }

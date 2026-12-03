@@ -1,8 +1,9 @@
 add_library(aoc2026src STATIC
-    aoc/days/Day1.cpp
-    aoc/days/Day2.cpp
+    aoc26/days/Day1.cpp
+    aoc26/days/Day2.cpp
+    aoc26/days/Day3.cpp
 )
-add_executable(aoc-2026 aoc/Main.cpp)
+add_executable(aoc-2026 aoc26/Main.cpp)
 
 target_compile_definitions(
     aoc-2026 PUBLIC AOC_YEAR=2026
