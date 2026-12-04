@@ -9,7 +9,7 @@ namespace aoc2019 {
 
 class Day16 : public common::Day {
 private:
-    int64_t stringify(const std::vector<int64_t>& buff, size_t start = 0, size_t prefix = 8) {
+    int64_t getRangeAsNumber(const std::vector<int64_t>& buff, size_t start = 0, size_t prefix = 8) {
         std::stringstream ss;
         for (size_t i = start; i < start + prefix; ++i) {
             ss << buff.at(i);

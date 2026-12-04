@@ -27,7 +27,7 @@ common::Output Day16::part1() {
         operatingSet = operatingOutput;
     }
 
-    return stringify(operatingSet);
+    return getRangeAsNumber(operatingSet);
 }
 
 common::Output Day16::part2() {
@@ -37,7 +37,7 @@ common::Output Day16::part2() {
     // easier offset management. Most of the array is dead however
     // The solution could probably be optimized further by avoiding this dead initialization (that results in dead
     // copies at runtime), but for now, I'm happy with this
-    auto offset = stringify(number, 0, 7);
+    auto offset = getRangeAsNumber(number, 0, 7);
     decltype(this->number) operatingSet;
 
     while (operatingSet.size() < number.size() * 10000) {
@@ -73,7 +73,7 @@ common::Output Day16::part2() {
         operatingSet = operatingOutput;
     }
 
-    return stringify(operatingSet, offset, 8);
+    return getRangeAsNumber(operatingSet, offset, 8);
 }
 
 }
