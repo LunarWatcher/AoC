@@ -19,9 +19,11 @@ private:
         return out;
     }
 
-    int64_t getPattern(int64_t relPtr, int64_t row) {
+    int64_t getPattern(int64_t addNumber, int64_t outputNumberIdx) {
         static std::vector<int64_t> basePattern = { 0, 1, 0, -1 };
-        int ptr = (relPtr + 1) / (row + 1);
+        // TODO: I'm not entirely sure why this works. This is imported from my previous attempt at solving 2019, and
+        // had no notes on why it worked.
+        int ptr = (addNumber + 1) / (outputNumberIdx + 1);
         return basePattern.at(ptr % 4);
     }
 public:
