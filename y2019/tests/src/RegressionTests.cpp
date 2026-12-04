@@ -15,6 +15,7 @@
 #include "aoc19/days/Day13.hpp"
 #include "aoc19/days/Day14.hpp"
 #include "aoc19/days/Day15.hpp"
+#include "aoc19/days/Day16.hpp"
 
 using namespace aoc2019;
 
@@ -143,4 +144,11 @@ TEST_CASE("Day 15 regression test", "[Regression]") {
     d.parse();
     REQUIRE(std::get<uint64_t>(d.part1()) == 238);
     REQUIRE(std::get<uint64_t>(d.part2()) == 392);
+}
+
+TEST_CASE("Day 16 regression test", "[Regression]") {
+    Day16 d;
+    d.parse();
+    REQUIRE(std::get<int64_t>(d.part1()) == 49254779ull);
+    REQUIRE(std::get<int64_t>(d.part2()) == 55078585ull);
 }
