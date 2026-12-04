@@ -2,6 +2,7 @@
 #include "common/loader/Loader.hpp"
 #include <unordered_set>
 #include <utility>
+#include <print>
 
 namespace aoc2026 {
 
@@ -16,25 +17,19 @@ void Day4::parse() {
 namespace {
 size_t solve(const std::string& pattern) {
     for (size_t i = 1; i <= pattern.size(); ++i) {
-        std::vector<char> expectedAt;
-        expectedAt.reserve(pattern.size());
-        for (size_t j = 0; j < pattern.size(); ++j) {
-            auto partIdx = j % i;
-            if (expectedAt.size() < partIdx + 1) {
-                expectedAt.push_back(pattern.at(j));
-            } else if (
-                expectedAt.at(partIdx) == '?' && pattern.at(j) != '?'
-            ) {
-                expectedAt.at(partIdx) = pattern.at(j);
-            }
-            if (
-                !(
-                    expectedAt.at(partIdx) == pattern.at(j)
-                    || expectedAt.at(partIdx) == '?'
-                    || pattern.at(j) == '?'
-                )
-            ) {
-                goto fail;
+        // std::cout << i << std::endl;
+        // Iterate through offsets
+        for (size_t partIdx = 0; partIdx < i; ++partIdx) {
+            char expected = pattern.at(partIdx);
+            for (size_t m = partIdx; m < pattern.size(); m += i) {
+                if (expected == '?' && pattern.at(m) != '?') {
+                    expected = pattern.at(m);
+                } else if (
+                    expected != pattern.at(m)
+                    && pattern.at(m) != '?'
+                ) {
+                    goto fail;
+                }
             }
         }
 
