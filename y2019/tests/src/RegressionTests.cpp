@@ -142,5 +142,5 @@ TEST_CASE("Day 15 regression test", "[Regression]") {
     Day15 d;
     d.parse();
     REQUIRE(std::get<uint64_t>(d.part1()) == 238);
-    // REQUIRE(std::get<uint64_t>(d.part2()) == 392);
+    REQUIRE(std::get<uint64_t>(d.part2()) == 392);
 }

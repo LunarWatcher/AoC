@@ -3,16 +3,14 @@ add_executable(tests-2019
     src/Day2Tests.cpp
     src/Day3Tests.cpp
     src/Day4Tests.cpp
-
     src/Day6Tests.cpp
     src/Day7Tests.cpp
     src/Day8Tests.cpp
-
     src/Day10Tests.cpp
-
     src/Day12Tests.cpp
-
     src/Day14Tests.cpp
+    src/Day16Tests.cpp
+    # ADD_TEST_SOURCE
 
     src/IntCodeTests.cpp
 

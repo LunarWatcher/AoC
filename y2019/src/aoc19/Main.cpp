@@ -13,6 +13,9 @@
 #include "aoc19/days/Day13.hpp"
 #include "aoc19/days/Day14.hpp"
 #include "aoc19/days/Day15.hpp"
+#include "aoc19/days/Day16.hpp"
+// ADD_INCLUDE
+
 #include <memory>
 #include <common/Runner.hpp>
 
@@ -34,5 +37,7 @@ int main(int argc, const char* argv[]) {
         std::make_shared<Day13>(),
         std::make_shared<Day14>(),
         std::make_shared<Day15>(),
+        std::make_shared<Day16>(),
+        // ADD_PTR
     });
 }

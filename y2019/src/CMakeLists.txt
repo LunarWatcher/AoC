@@ -14,6 +14,8 @@ add_library(aoc2019src STATIC
     aoc19/days/Day13.cpp
     aoc19/days/Day14.cpp
     aoc19/days/Day15.cpp
+    aoc19/days/Day16.cpp
+    # ADD_SOURCE
 
     aoc19/intcode/IntCode.cpp
 )
