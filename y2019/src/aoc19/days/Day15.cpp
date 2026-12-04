@@ -1,5 +1,5 @@
 #include "Day15.hpp"
-#include "aoc/intcode/IntCode.hpp"
+#include "aoc19/intcode/IntCode.hpp"
 #include "common/loader/Loader.hpp"
 #include "common/math/Vec.hpp"
 #include <unordered_set>

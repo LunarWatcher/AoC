@@ -2,6 +2,8 @@ add_executable(tests-2026
     src/Day1Tests.cpp
     src/Day2Tests.cpp
     src/Day3Tests.cpp
+    src/Day4Tests.cpp
+    # ADD_TEST_SOURCE
 
     # Exists to allow for improvements without needing to manually check new answers.
     # This contains tests against the expected output on the real input.

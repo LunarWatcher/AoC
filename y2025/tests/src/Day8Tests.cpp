@@ -1,4 +1,4 @@
-#include "aoc/days/Day8.hpp"
+#include "aoc25/days/Day8.hpp"
 #include <catch2/catch_test_macros.hpp>
 
 TEST_CASE("Test 1", "[D8]") {

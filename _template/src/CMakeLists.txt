@@ -1,5 +1,6 @@
 add_library(aoc2019src STATIC
-    aoc/days/Day1.cpp
+    aoc19/days/Day1.cpp
+    # ADD_SOURCE
 )
 add_executable(aoc-2019 aoc/Main.cpp)
 

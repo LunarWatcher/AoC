@@ -1,15 +1,13 @@
 #pragma once
 
-#include "aoc/intcode/IntCode.hpp"
 #include <common/Day.hpp>
 
-namespace aoc2019 {
+namespace aoc2026 {
 
-class Day11 : public common::Day {
+class Day4 : public common::Day {
 public:
-    Program prog;
 
-    DECLARE_DAY(2019, 11);
+    DECLARE_DAY(2026, 4);
 
     void parse() override;
     common::Output part1() override;

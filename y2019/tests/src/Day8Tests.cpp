@@ -1,6 +1,6 @@
 #include <catch2/catch_test_macros.hpp>
 
-#include "aoc/days/Day8.hpp"
+#include "aoc19/days/Day8.hpp"
 
 TEST_CASE("Image parsing", "[Day8]") {
     aoc2019::Image i{

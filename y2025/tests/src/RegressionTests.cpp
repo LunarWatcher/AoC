@@ -1,17 +1,17 @@
 #include <catch2/catch_test_macros.hpp>
 
-#include "aoc/days/Day1.hpp"
-#include "aoc/days/Day2.hpp"
-#include "aoc/days/Day3.hpp"
-#include "aoc/days/Day4.hpp"
-#include "aoc/days/Day5.hpp"
-#include "aoc/days/Day6.hpp"
-#include "aoc/days/Day7.hpp"
-#include "aoc/days/Day8.hpp"
-#include "aoc/days/Day9.hpp"
-#include "aoc/days/Day10.hpp"
-#include "aoc/days/Day11.hpp"
-#include "aoc/days/Day12.hpp"
+#include "aoc25/days/Day1.hpp"
+#include "aoc25/days/Day2.hpp"
+#include "aoc25/days/Day3.hpp"
+#include "aoc25/days/Day4.hpp"
+#include "aoc25/days/Day5.hpp"
+#include "aoc25/days/Day6.hpp"
+#include "aoc25/days/Day7.hpp"
+#include "aoc25/days/Day8.hpp"
+#include "aoc25/days/Day9.hpp"
+#include "aoc25/days/Day10.hpp"
+#include "aoc25/days/Day11.hpp"
+#include "aoc25/days/Day12.hpp"
 
 using namespace aoc2025;
 

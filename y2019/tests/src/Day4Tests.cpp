@@ -1,6 +1,6 @@
 #include <catch2/catch_test_macros.hpp>
 
-#include <aoc/days/Day4.hpp>
+#include <aoc19/days/Day4.hpp>
 
 TEST_CASE("Day 4 edge test case 1", "[D4]") {
     aoc2019::Day4 d{"test/day4.1.txt"};

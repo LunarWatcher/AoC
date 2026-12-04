@@ -1,4 +1,4 @@
-#include "aoc/intcode/IntCode.hpp"
+#include "aoc19/intcode/IntCode.hpp"
 #include <catch2/catch_test_macros.hpp>
 
 TEST_CASE("Day 2 IntCode examples", "[D2][IntCode]") {

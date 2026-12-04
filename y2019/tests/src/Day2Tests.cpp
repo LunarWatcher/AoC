@@ -1,4 +1,4 @@
-#include "aoc/days/Day2.hpp"
+#include "aoc19/days/Day2.hpp"
 #include <catch2/catch_test_macros.hpp>
 
 using namespace aoc2019;

@@ -1,7 +1,7 @@
 #include "Day11.hpp"
 #include "common/loader/Loader.hpp"
 #include "common/math/Vec.hpp"
-#include <aoc/intcode/IntCode.hpp>
+#include <aoc19/intcode/IntCode.hpp>
 
 namespace aoc2019 {
 

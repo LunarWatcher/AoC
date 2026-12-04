@@ -57,24 +57,48 @@ createday() {
     year=${2:-$UMBRA_DEVENV_ENVIRONMENT}
     if [[ "$day" == "" ]]; then
         echo "Which day?"
+        echo "Usage: createday day year"
         exit -2
     fi
     if [[ "$year" == "" ]]; then
         echo "Which year?"
+        echo "Usage: createday day year"
         exit -2
     fi
 
     git_root=$(git rev-parse --show-toplevel)
+    prefix="${git_root}/y${year}"
+    
+    if [ ! -d "${prefix}" ]; then
+        echo "Year $year does not exist. Create it first."
+        echo "Usage: createday day year"
+        exit -2
+    fi
 
-    cat "${git_root}/_template/src/aoc/days/Day1.cpp" \
+    year_substr=$(($year - 2000))
+    source_prefix="$prefix/src/aoc${year_substr}"
+
+    cat "${git_root}/_template/src/aoc19/days/Day1.cpp" \
         | sed "s/2019/$year/g" \
         | sed "s/Day1/Day$day/g" \
-        | tee "${git_root}/y$year/src/aoc/days/Day$day.cpp"
-    cat "${git_root}/_template/src/aoc/days/Day1.hpp" \
+        | tee "${source_prefix}/days/Day$day.cpp" > /dev/null
+    cat "${git_root}/_template/src/aoc19/days/Day1.hpp" \
         | sed "s/DECLARE_DAY(2019, 1)/DECLARE_DAY($year, $day)/" \
         | sed "s/2019/$year/g" \
         | sed "s/Day1/Day$day/g" \
-        | tee "${git_root}/y$year/src/aoc/days/Day$day.hpp"
+        | tee "${source_prefix}/days/Day$day.hpp" > /dev/null
+
+    sed -Ei "s/\\/\\/ ADD_INCLUDE/#include \"aoc${year_substr}\\/days\\/Day${day}.hpp\"\n\\0/" \
+        -- "${source_prefix}/Main.cpp"
+    sed -Ei "s/\\/\\/ ADD_PTR/std::make_shared<Day${day}>(),\n        \\0/" \
+        -- "${source_prefix}/Main.cpp"
+    sed -Ei "s/# ADD_SOURCE/aoc${year_substr}\\/days\\/Day${day}.cpp\n    \\0/" \
+        -- "${prefix}/src/CMakeLists.txt"
+
+    sed -Ei "s/# ADD_TEST_SOURCE/src\\/Day${day}Tests.cpp\n    \\0/" \
+        -- "${prefix}/tests/CMakeLists.txt"
+
+    touch "$prefix/tests/src/Day${day}Tests.cpp"
 }
 
 helpme() {

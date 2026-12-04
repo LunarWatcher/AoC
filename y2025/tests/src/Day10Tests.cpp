@@ -1,4 +1,4 @@
-#include "aoc/days/Day10.hpp"
+#include "aoc25/days/Day10.hpp"
 #include <bitset>
 #include <common/debug/Formatters.hpp>
 #include <catch2/catch_test_macros.hpp>

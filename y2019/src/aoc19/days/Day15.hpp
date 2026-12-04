@@ -1,6 +1,6 @@
 #pragma once
 
-#include "aoc/intcode/IntCode.hpp"
+#include "aoc19/intcode/IntCode.hpp"
 #include <common/Day.hpp>
 
 namespace aoc2019 {
