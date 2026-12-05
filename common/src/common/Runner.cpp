@@ -51,7 +51,7 @@ double Runner::runPart(
                 << " ("
                 << GetColourFor{parseTime}
                 << std::format(
-                    "{:<15}",
+                    "{:<17}",
                     std::format("{:.15}ms", parseTime)
                 )
                 << stc::colour::reset
@@ -59,7 +59,7 @@ double Runner::runPart(
                 << GetColourFor{partTime}
                 << stc::colour::use<stc::colour::Typography::BOLD>
                 << std::format(
-                    "{:<15}",
+                    "{:<17}",
                     std::format("{:.15}ms", partTime)
                 )
                 << stc::colour::reset
@@ -88,14 +88,20 @@ std::ostream& Runner::operator<<(std::ostream& ss, const CombinedPartTimes& v) {
     return ss
         << "       Total "
         << v.identifier << ": "
-        << std::format("{:>15.15}", v.parseTimes)
-        << "ms"
+        << std::format(
+            "{:<17}",
+            std::format("{:.15}ms", v.parseTimes)
+        )
         << " + "
-        << std::format("{:>15.15}", v.partTimes)
-        << "ms"
+        << std::format(
+            "{:<17}",
+            std::format("{:.15}ms", v.partTimes)
+        )
         << " = "
-        << std::format("{:>15.15}", v.total())
-        << "ms"
+        << std::format(
+            "{:<17}",
+            std::format("{:.15}ms", v.total())
+        )
         << std::endl;
 }
 
@@ -121,8 +127,8 @@ void Runner::run(
         // 16: the length of the "Day xx, part A ("
         << std::format("{:>16}", "")
         // 17: 15 (max num width) + 2 ("ms")
-        << std::format("{:<15}", "Parse") << " + "
-        << std::format("{:<15}", "Part")
+        << std::format("{:<17}", "Parse") << " + "
+        << std::format("{:<17}", "Part")
         << stc::colour::reset
         << std::endl;
 
