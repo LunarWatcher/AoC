@@ -4,6 +4,7 @@
 #include "aoc26/days/Day2.hpp"
 #include "aoc26/days/Day3.hpp"
 #include "aoc26/days/Day4.hpp"
+#include "aoc26/days/Day5.hpp"
 
 using namespace aoc2026;
 
@@ -33,4 +34,11 @@ TEST_CASE("Day 4 regression tests", "[Regression]") {
     d.parse();
     REQUIRE(std::get<uint64_t>(d.part1()) == 8144);
     REQUIRE(std::get<uint64_t>(d.part2()) == 1932);
+}
+
+TEST_CASE("Day 5 regression tests", "[Regression]") {
+    Day5 d;
+    d.parse();
+    REQUIRE(std::get<int64_t>(d.part1()) == 17925);
+    REQUIRE(std::get<int64_t>(d.part2()) == 41404222ll);
 }

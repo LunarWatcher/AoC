@@ -39,6 +39,10 @@ add_custom_target(run
     COMMAND aoc-2026
     DEPENDS aoc-2026
     COMMENT "Run AoC (latest; 2026)")
+add_custom_target(run-censor
+    COMMAND aoc-2026 --censor
+    DEPENDS aoc-2026
+    COMMENT "Run AoC (latest; 2026)")
 add_custom_target(test
     COMMAND tests-2026
     DEPENDS tests-2026

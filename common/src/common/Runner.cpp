@@ -1,16 +1,40 @@
 #include "Runner.hpp"
 #include <chrono>
 #include <iostream>
+#include <random>
 #include <stc/Colour.hpp>
 
 namespace common {
+
+namespace {
+
+std::string getCensorString() {
+    static std::vector<std::string> censorStrings = {
+        "mrrp",
+        "meow :3",
+        "owo",
+        "uwu",
+        "mrrrrrrrrrrrrrrrrp",
+        "nyaa~",
+        "woof woof :3",
+        "*fox noises*",
+    };
+    static std::random_device rd;
+    static std::mt19937 gen(rd());
+    static std::uniform_int_distribution<uint64_t> dist(0, censorStrings.size() - 1);
+
+    return censorStrings.at(dist(gen));
+}
+
+}
 
 double Runner::runPart(
     int day,
     bool partB,
     double parseTime,
     bool borked,
-    std::function<common::Output()> runner
+    bool censor,
+    const std::function<common::Output()>& runner
 ) {
     auto start = Clock::now();
     auto result = runner();
@@ -19,39 +43,44 @@ double Runner::runPart(
     auto partTime = std::chrono::duration<double, std::milli>(end - start)
         .count();
 
-        
-    std::visit([&](const auto& val) {
 
-        std::cerr
-            << "Day " << std::format("{:>2}", day) << ", part " << (partB ? "B" : "A")
-            << " ("
-            << GetColourFor{parseTime}
-            << std::format(
-                "{:<15}",
-                std::format("{:.15}ms", parseTime)
-            )
-            << stc::colour::reset
-            << " + "
-            << GetColourFor{partTime}
-            << stc::colour::use<stc::colour::Typography::BOLD>
-            << std::format(
-                "{:<15}",
-                std::format("{:.15}ms", partTime)
-            )
-            << stc::colour::reset
-            << "): ";
+    std::visit(
+        [&](const auto& val) {
+            std::cerr
+                << "Day " << std::format("{:>2}", day) << ", part " << (partB ? "B" : "A")
+                << " ("
+                << GetColourFor{parseTime}
+                << std::format(
+                    "{:<15}",
+                    std::format("{:.15}ms", parseTime)
+                )
+                << stc::colour::reset
+                << " + "
+                << GetColourFor{partTime}
+                << stc::colour::use<stc::colour::Typography::BOLD>
+                << std::format(
+                    "{:<15}",
+                    std::format("{:.15}ms", partTime)
+                )
+                << stc::colour::reset
+                << "): ";
 
             if (borked) {
                 std::cerr << stc::colour::use<stc::colour::Typography::BOLD>
-                    << stc::colour::fg<stc::colour::FourBitColour::RED>
-                    << "[!!BORKED!!] "
-                    << stc::colour::reset;
+                          << stc::colour::fg<stc::colour::FourBitColour::RED>
+                          << "[!!BORKED!!] "
+                          << stc::colour::reset;
             }
-            
-        std::cerr << val 
-            << std::endl;
-    }, result);
-    
+
+            if (censor) {
+                std::cerr << getCensorString()
+                          << std::endl;
+            } else {
+                std::cerr << val
+                          << std::endl;
+            }
+        }, result);
+
     return partTime;
 }
 
@@ -73,7 +102,7 @@ std::ostream& Runner::operator<<(std::ostream& ss, const CombinedPartTimes& v) {
 void Runner::run(
     int argc,
     const char* argv[],
-    int year, 
+    int year,
     const DayList& implementedDays
 ) {
     std::vector<std::string> args {
@@ -92,12 +121,17 @@ void Runner::run(
         // 16: the length of the "Day xx, part A ("
         << std::format("{:>16}", "")
         // 17: 15 (max num width) + 2 ("ms")
-        << std::format("{:>17}", "Parse") << " + "
-        << std::format("{:>17}", "Part")
+        << std::format("{:<15}", "Parse") << " + "
+        << std::format("{:<15}", "Part")
         << stc::colour::reset
         << std::endl;
 
     CombinedPartTimes partA { 'A', 0, 0 }, partB { 'B', 0, 0 };
+
+    bool censor = false;
+    if (std::find(args.begin(), args.end(), std::string("--censor")) != args.end()) {
+        censor = true;
+    }
 
     for (auto& day : implementedDays) {
         
@@ -111,17 +145,17 @@ void Runner::run(
 
         partA.parseTimes += parseTime;
         partB.parseTimes += parseTime;
-        partA.partTimes += runPart(day->day(), false, parseTime, day->p1borked(), [&]() {
+        partA.partTimes += runPart(day->day(), false, parseTime, day->p1borked(), censor, [&]() {
             return day->part1();
         });
 
-        partB.partTimes += runPart(day->day(), true, parseTime, day->p2borked(), [&]() {
+        partB.partTimes += runPart(day->day(), true, parseTime, day->p2borked(), censor, [&]() {
             return day->part2();
         });
     }
 
     std::cerr
-        << "\n" 
+        << "\n"
         << partA
         << partB;
 }
