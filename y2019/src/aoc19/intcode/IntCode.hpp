@@ -5,6 +5,7 @@
 #include <string>
 #include <vector>
 #include <stdexcept>
+#include <ostream>
 
 namespace aoc2019 {
 
@@ -77,7 +78,7 @@ struct Program {
 
     int64_t& at(size_t addr) {
         ensureSpace(addr);
-        return ram.at(addr); 
+        return ram.at(addr);
     }
 };
 
@@ -89,14 +90,21 @@ struct StdStream {
      */
     size_t head = 0;
 
-    int64_t next() { 
+    int64_t next() {
         if (head >= data.size() && onOverflow.has_value()) {
             return onOverflow.value();
         }
-        return data.at(head++); 
+        return data.at(head++);
     }
     void push(int64_t value) { data.push_back(value); }
+    void clear() { data = {}; }
 };
+inline std::ostream& operator<<(std::ostream& stream, StdStream& ref) {
+    for (char ch : ref.data) {
+        stream << ch;
+    }
+    return stream;
+}
 
 class IntCode {
 private:
