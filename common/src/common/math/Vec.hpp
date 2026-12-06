@@ -98,6 +98,16 @@ struct Vec2 {
     bool operator==(const Vec2& other) const {
         return other.x == x && other.y == y;
     }
+
+    struct Hash {
+        size_t operator() (const Vec2& vec) const {
+            // Good enough for most my use. The actual vec values are realistically never gonna be high enough or
+            // conflicting enough for this to be an issue
+            size_t out = (size_t) vec.y;
+            out = ((size_t) vec.x) << 32;
+            return out;
+        }
+    };
 };
 
 struct Vec2d {

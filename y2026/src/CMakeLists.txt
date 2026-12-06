@@ -4,6 +4,7 @@ add_library(aoc2026src STATIC
     aoc26/days/Day3.cpp
     aoc26/days/Day4.cpp
     aoc26/days/Day5.cpp
+    aoc26/days/Day6.cpp
     # ADD_SOURCE
 )
 add_executable(aoc-2026 aoc26/Main.cpp)
