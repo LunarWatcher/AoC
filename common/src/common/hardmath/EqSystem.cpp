@@ -13,7 +13,6 @@
 namespace common {
 
 EqSystem::EqSystem(
-
     size_t variables,
     const std::vector<int64_t>& solutions
 ):
@@ -30,6 +29,21 @@ EqSystem::EqSystem(
         mat.at(i).back() = solutions.at(i);
     }
 }
+
+[[nodiscard("You did a dumdum")]]
+EqSystem::EqSystem(
+    size_t rows,
+    size_t cols,
+    size_t variables
+) :
+    mat(
+        rows,
+        std::vector<int64_t>(cols, 0)
+    ),
+    pivots(rows, std::numeric_limits<size_t>::max()),
+    variables(variables),
+    rawMode(true)
+{}
 
 void EqSystem::gaussEliminate() {
 
@@ -395,7 +409,7 @@ outerBad:
 
 int64_t& EqSystem::operator()(size_t row, size_t col) {
     // The other size checks are managed by the vectors
-    if (col == variables) {
+    if (!rawMode && col == variables) {
         throw std::runtime_error("Cannot modify the solutions column after initialisation");
     }
     return mat.at(row).at(col);

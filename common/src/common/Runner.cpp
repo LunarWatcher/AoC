@@ -18,6 +18,8 @@ std::string getCensorString() {
         "nyaa~",
         "woof woof :3",
         "*fox noises*",
+        "awooooo",
+        "rawwrr >:3",
     };
     static std::random_device rd;
     static std::mt19937 gen(rd());

@@ -45,6 +45,7 @@ private:
     std::vector<size_t> freeVariables;
     const size_t variables;
     size_t pivotVariables = 0;
+    bool rawMode = false;
 
     void sub(
         std::vector<int64_t>& lhs,
@@ -69,6 +70,12 @@ public:
         size_t variables,
         const std::vector<int64_t>& solutions
     );
+    [[nodiscard("You did a dumdum")]]
+    EqSystem(
+        size_t rows,
+        size_t cols,
+        size_t variables
+    );
 
     void gaussEliminate();
 
@@ -82,6 +89,17 @@ public:
     );
 
     const NaiveMatrix<int64_t>& getMat() const {
+        return mat;
+    }
+
+    size_t rows() const {
+        return mat.size();
+    }
+    size_t cols() const {
+        return mat.at(0).size();
+    }
+
+    const NaiveMatrix<int64_t>& getRaw() {
         return mat;
     }
 };

@@ -61,6 +61,14 @@ constexpr inline auto RangeLoader = naiveLoader<Range>;
 constexpr inline auto IntStreamLoader = naiveLoader<IntStream>;
 constexpr inline auto DirectionalInstructionLoader = naiveLoader<DirectionalInstruction>;
 
+inline void assertStream(std::istream& in, const std::filesystem::path& p) {
+    if (!in) {
+        throw std::runtime_error(
+            "Failed to find " + p.string()
+        );
+    }
+}
+
 template <typename T>
 std::vector<T> loadVector(const std::filesystem::path& input, std::function<T(const std::string& line)> parser) {
     std::ifstream f(input);
