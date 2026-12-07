@@ -133,8 +133,11 @@ common::Output Day7::part1() {
 }
 
 common::Output Day7::part2() {
+    constexpr bool enableShovelDebug = false;
     std::unordered_map<std::string, common::Vec2> coords;
-    recursePoints("SHOVEL", coords);
+    if constexpr (!enableShovelDebug) {
+        recursePoints("SHOVEL", coords);
+    }
     std::unordered_set<std::string> count;
 
     for (auto [id, node] : points) {
@@ -232,13 +235,15 @@ common::Output Day7::part2() {
             // std::println("Found {},{}", point.x, point.y);
         }
 
-        // if (row.at(matPos.at("SHOVEL")) != 0) {
-        //     common::Vec2 point = {
-        //         row.at(system.cols() - 2) / row.at(matPos.at("SHOVEL")),
-        //         row.at(system.cols() - 1) / row.at(matPos.at("SHOVEL"))
-        //     };
-        //     std::println("Test: Found shovel at {},{}", point.x, point.y);
-        // }
+        if constexpr (enableShovelDebug) {
+            if (row.at(matPos.at("SHOVEL")) != 0) {
+                common::Vec2 point = {
+                    row.at(system.cols() - 2) / row.at(matPos.at("SHOVEL")),
+                    row.at(system.cols() - 1) / row.at(matPos.at("SHOVEL"))
+                };
+                std::println("Test: Found shovel at {},{}", point.x, point.y);
+            }
+        }
     }
     return std::format(
         "{},{}",
