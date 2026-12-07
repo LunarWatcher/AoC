@@ -123,7 +123,6 @@ void Day7::recursePoints(
 
 common::Output Day7::part1() {
     std::unordered_map<std::string, common::Vec2> coords;
-
     recursePoints("SHOVEL", coords);
 
     common::Vec2 point = coords.at("SHOVEL");
@@ -134,9 +133,14 @@ common::Output Day7::part1() {
 }
 
 common::Output Day7::part2() {
+    std::unordered_map<std::string, common::Vec2> coords;
+    recursePoints("SHOVEL", coords);
     std::unordered_set<std::string> count;
 
     for (auto [id, node] : points) {
+        if (coords.contains(id)) {
+            continue;
+        }
         count.insert(id);
         switch (node.type) {
         case PointType::Exact:
@@ -164,6 +168,9 @@ common::Output Day7::part2() {
     size_t colAcc = 0, row = 0;
 
     for (auto& [curr, currPoint] : this->points) {
+        if (coords.contains(curr)) {
+            continue;
+        }
         // std::println("{}", curr);
         if (!matPos.contains(curr)) {
             matPos[curr] = ++colAcc;
