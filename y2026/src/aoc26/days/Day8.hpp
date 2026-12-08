@@ -12,6 +12,8 @@ public:
 
     DECLARE_DAY(2026, 8);
 
+    std::string solve(int64_t start);
+
     void parse() override;
     common::Output part1() override;
     common::Output part2() override;
