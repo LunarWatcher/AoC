@@ -22,19 +22,28 @@ std::string solve(
 ) {
     // Observation: most of the characters are trash. This looks like a log(n) problem (I think). We don't need to
     // compute the steps, we just need to trace them backwards by index, which we can do analytically
-    // Generate step index:
+    //
+    // Generate row index:
     // N(N + 1) / 2 = start + len
     // 1/2*N^2 + 1/2N - (start + len) = 0
     // N = (-1/2) + sqrt((1/2)^2 + 4 * 1/2 * (start + len)) / (2 * 1/2)
-    // this means it was taken from character N. Trace back until < len
+    // this means it was taken from the row ending at N. $-N$ to get to the start.
+    // An offset relative to the row start can be derived, and used in reverse (relative to N + N) so the string flips
+    // properly.
+    //
+    // Trace back until < len if an appropriately sized and populated container, then create the string from those chars
+    //
+    // Each character has to be done individually, since there's no guarantee they don't flip between different rows,
+    // especially as the row count gets smaller
     std::string buff = seed;
 
+    // Hack: only do one hop until I can figure out how to get the math right without half a million off by N errors
+    // nMax \approx 14M, which is much more tolerable than 10^15
     int64_t nMax = std::ceil(
         -1.0/2.0 + std::sqrt(
             1.0 / 4.0 - 2.0 * (double) (-(start + len))
         )
     );
-    // std::println("{}", nMax);
     int64_t i = 0;
     while ((int64_t) buff.size() < nMax * 2) {
         size_t substrLen = i + 1;
@@ -43,13 +52,8 @@ std::string solve(
         buff += tmp;
 
         ++i;
-        // std::println("{}", i);
     }
-    // buff = buff.substr(seed.size());
-    // std::cout << buff << std::endl;
-    // std::cout << buff.at(10) << std::endl;
 
-    // start -= seed.size();
     std::stringstream out;
     for (int64_t i = start; i < start + len; ++i) {
         auto chIdx = i;
@@ -77,46 +81,8 @@ std::string solve(
         chIdx -= 1;
 
         out << buff.at(chIdx);
-        // std::cout << "push " << buff.at(chIdx) << "for final index " << chIdx << std::endl;
     }
     return out.str();
-
-
-    // size_t N = std::round(
-    //     -1.0/2.0 + std::sqrt(
-    //         1.0 / 4.0 + 2.0 * (double) (start + len)
-    //     )
-    // ) + 1;
-    // size_t N_min = std::round(
-    //     -1.0/2.0 + std::sqrt(
-    //         1.0 / 4.0 + 2.0 * (double) (start)
-    //     )
-    // ) + 1;
-    // size_t delta = start - (N_min * (N_min + 1) / 2 - N_min + 1); 
-    // std::println("Delta: {}", delta);
-    // std::println("start = {}", start);
-    // std::println("n_min = {}, n = {}", N_min, N);
-    // std::string buff = seed;
-    // size_t i = 0;
-    // while (buff.size() < N + N) {
-    //     auto tmp = buff.substr(i, i + 1);
-    //     std::reverse(tmp.begin(), tmp.end());
-    //     buff += tmp;
-
-    //     ++i;
-    // }
-
-    // std::string nBlocks;
-    // for (size_t i = N_min - 1; i <= N - 1; ++i) {
-    //     auto sub = buff.substr(i - 1, i);
-    //     std::reverse(sub.begin(), sub.end());
-    //     nBlocks += sub;
-    // }
-
-    // auto result = nBlocks.substr( delta - seed.size(), len);
-    // result = nBlocks.substr(0);
-
-    // return result;
 }
 
 }
