@@ -5,6 +5,7 @@
 #include "aoc26/days/Day5.hpp"
 #include "aoc26/days/Day6.hpp"
 #include "aoc26/days/Day7.hpp"
+#include "aoc26/days/Day8.hpp"
 // ADD_INCLUDE
 
 #include <memory>
@@ -20,6 +21,7 @@ int main(int argc, const char* argv[]) {
         std::make_shared<Day5>(),
         std::make_shared<Day6>(),
         std::make_shared<Day7>(),
+        std::make_shared<Day8>(),
         // ADD_PTR
     });
 }
