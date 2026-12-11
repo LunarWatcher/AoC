@@ -26,6 +26,12 @@ public:
         TopLeftCorner = 7, // J
     };
 private:
+    const inline static std::vector<common::Vec2> offsets {
+        { 0, 1 },
+        { 1, 0 },
+        { -1, 0 },
+        { 0, -1 }
+    };
     const inline static std::unordered_map<TileType, std::unordered_set<TileType>> connectsVertical {
         {
             TileType::Vertical,
@@ -402,7 +408,23 @@ public:
                         if (part2) {
                             auto result = isCycle(map, {x, y});
                             if (result == CycleResult::Invalid) {
+                                std::println("Reject: cycle at {},{}", x, y);
                                 return false;
+                            }
+                            for (const auto& offset : offsets) {
+                                auto coord = offset + common::Vec2 { x, y };
+                                if (value(map, coord.x, coord.y) != TileType::Damaged) {
+                                    continue;
+                                }
+
+                                auto result = getPossibleTiles(map, coord);
+                                if (result.size() == 0) {
+                                    std::println(
+                                        "Reject: {},{} w/offset {},{} has 0 valid tiles",
+                                        x, y, offset.x, offset.y
+                                    );
+                                    return false;
+                                }
                             }
                         }
                     }

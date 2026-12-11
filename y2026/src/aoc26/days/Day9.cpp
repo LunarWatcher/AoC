@@ -82,6 +82,8 @@ common::Output Day9::part2() {
 
         std::unordered_set<common::Vec2, common::Vec2::Hash> kill;
         kill.reserve(damaged.size());
+
+        std::vector<common::Vec2> candidates;
         for (auto& p : damaged) {
             // Avoid reprocessing constraint-propagated points
             if (map.at(p.y).at(p.x) != TileType::Damaged) {
@@ -89,6 +91,31 @@ common::Output Day9::part2() {
                 continue;
             }
             auto possibleTiles = getPossibleTiles(map, p);
+
+            if (possibleTiles.size() == 2) {
+                candidates.push_back(p);
+            } else if (possibleTiles.size() <= 1) {
+                [[unlikely]]
+                throw std::runtime_error("Fucks sake");
+            }
+        }
+
+        std::println("Found {} candidates", candidates.size());
+
+        for (const auto& p : candidates) {
+            if (map.at(p.y).at(p.x) != TileType::Damaged) {
+                kill.insert(p);
+                continue;
+            }
+            auto possibleTiles = getPossibleTiles(map, p);
+
+            if (possibleTiles.size() == 0) {
+                [[unlikely]]
+                print(map);
+                throw std::runtime_error(
+                    std::format("{},{}", p.x, p.y)
+                );
+            }
 
             assert(!possibleTiles.empty());
             if (possibleTiles.size() == 2) {
@@ -109,29 +136,60 @@ common::Output Day9::part2() {
                     // This should have >2 non-damaged neighbours
                     assert(aTile != TileType::Damaged || bTile != TileType::Damaged);
 
+                    for (const auto& offset : offsets) {
+                        auto coord = offset + p;
+                        if (value(map, coord.x, coord.y) != TileType::Damaged) {
+                            continue;
+                        }
+
+                        auto result = getPossibleTiles(newMap, coord);
+                        if (result.size() == 0) {
+                            goto invalid;
+                        }
+                    }
+
                     if (!solvePart1(newMap, true)) {
                         continue;
                     }
-                    for (int64_t x = 0; x < width; ++x) {
-                        for (int64_t y = 0; y < height; ++y) {
-                            if (
-                                map.at(y).at(x) == TileType::Damaged
-                                || map.at(y).at(x) == TileType::Obstruction
-                            ) {
-                                continue;
-                            }
-                            auto result = isCycle(newMap, { x, y });
-                            
-                            if (result == CycleResult::Full) {
-                                goto done;
-                            } else if (result == CycleResult::Invalid) {
-                                // std::println("Found cycle at {},{}", x, y);
-                                // print(newMap);
-                                goto invalid;
-                            }
+
+                    for (const auto& offset : offsets) {
+                        auto coord = offset + p;
+                        if (value(map, coord.x, coord.y) != TileType::Damaged) {
+                            continue;
+                        }
+
+                        auto result = getPossibleTiles(newMap, coord);
+                        if (result.size() == 0) {
+                            goto invalid;
                         }
                     }
-                done:
+                    // I don't think this is necessary since we cycle check every piece we insert both here and in
+                    // solvePart1
+                    // for (int64_t x = 0; x < width; ++x) {
+                    //     for (int64_t y = 0; y < height; ++y) {
+                    //         if (
+                    //             map.at(y).at(x) == TileType::Damaged
+                    //             || map.at(y).at(x) == TileType::Obstruction
+                    //         ) {
+                    //             continue;
+                    //         }
+                    //         auto result = isCycle(newMap, { x, y });
+                            
+                    //         if (result == CycleResult::Full) {
+                    //             goto done;
+                    //         } else if (result == CycleResult::Invalid) {
+                    //             // std::println("Found cycle at {},{}", x, y);
+                    //             // print(newMap);
+                    //             goto invalid;
+                    //         }
+                    //     }
+                    // }
+                    {
+                        auto result = isCycle(newMap, { p.x, p.y });
+                        if (result == CycleResult::Invalid) {
+                            continue;
+                        }
+                    }
 
                     // std::println("Found possible legal at {},{}", p.x, p.y);
 
@@ -164,9 +222,10 @@ common::Output Day9::part2() {
             [&](auto& v) -> bool { return kill.contains(v); }
         );
 
-        std::println("{} remain", damaged.size());
+        std::println("{} remain (changed {})", damaged.size(), changes);
         // print(map);
     }
+    print(map);
     assert(damaged.size() == 0);
     // assert(groups.remaining == 1);
 
