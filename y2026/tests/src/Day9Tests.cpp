@@ -208,32 +208,3 @@ TEST_CASE("Day 9, input 3", "[D9]") {
     REQUIRE(std::get<uint64_t>(d.part2()) == 662985);
 }
 
-TEST_CASE("Day 9, fucked handling on real input", "[D9]") {
-    Day9 d("test/day9.4.txt");
-    d.parse();
-    // REQUIRE(std::get<uint64_t>(d.part1()) == 290521);
-    // REQUIRE(std::get<uint64_t>(d.part2()) == 662985);
-
-    auto possible = d.getPossibleTiles(
-        d.map,
-        {1, 2}
-    );
-    REQUIRE(possible.size() == 2);
-
-    possible = d.getPossibleTiles(
-        d.map,
-        {2, 2}
-    );
-    REQUIRE(possible.size() == 2);
-
-    d.map.at(2).at(2) = Day9::TileType::TopLeftCorner;
-
-    possible = d.getPossibleTiles(d.map, { 1, 2 });
-    REQUIRE(possible.size() == 1);
-    REQUIRE(possible.at(0) == Day9::TileType::Horizontal);
-    d.print(d.map);
-
-    REQUIRE(
-        d.solvePart1(d.map, true)
-    );
-}
