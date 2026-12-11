@@ -100,7 +100,7 @@ common::Output Day9::part2() {
             }
         }
 
-        std::println("Found {} candidates", candidates.size());
+        // std::println("Found {} candidates", candidates.size());
 
         for (const auto& p : candidates) {
             if (map.at(p.y).at(p.x) != TileType::Damaged) {
@@ -111,7 +111,7 @@ common::Output Day9::part2() {
 
             if (possibleTiles.size() == 0) {
                 [[unlikely]]
-                print(map);
+                // print(map);
                 throw std::runtime_error(
                     std::format("{},{}", p.x, p.y)
                 );
@@ -138,7 +138,7 @@ common::Output Day9::part2() {
 
                     for (const auto& offset : offsets) {
                         auto coord = offset + p;
-                        if (value(map, coord.x, coord.y) != TileType::Damaged) {
+                        if (value(newMap, coord.x, coord.y) != TileType::Damaged) {
                             continue;
                         }
 
@@ -154,7 +154,7 @@ common::Output Day9::part2() {
 
                     for (const auto& offset : offsets) {
                         auto coord = offset + p;
-                        if (value(map, coord.x, coord.y) != TileType::Damaged) {
+                        if (value(newMap, coord.x, coord.y) != TileType::Damaged) {
                             continue;
                         }
 
@@ -196,7 +196,6 @@ common::Output Day9::part2() {
                     if (legalMap.has_value()) {
                         goto nope;
                     }
-                    kill.insert(p);
                     legalMap = newMap;
                 invalid:
                 }
@@ -204,6 +203,7 @@ common::Output Day9::part2() {
                 if (legalMap) {
                     map = *legalMap;
                     ++changes;
+                    kill.insert(p);
                     // std::println("boop");
                     // break;
                 }
@@ -221,10 +221,13 @@ common::Output Day9::part2() {
             [&](auto& v) -> bool { return kill.contains(v); }
         );
 
-        std::println("{} remain (changed {})", damaged.size(), changes);
+        // std::println("{} remain (changed {})", damaged.size(), changes);
         // print(map);
     }
-    print(map);
+    // print(map);
+    // for (auto d : damaged) {
+    //     std::println("Remaining damaged: {},{}", d.x, d.y);
+    // }
     assert(damaged.size() == 0);
     // assert(groups.remaining == 1);
 

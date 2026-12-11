@@ -408,7 +408,7 @@ public:
                         if (part2) {
                             auto result = isCycle(map, {x, y});
                             if (result == CycleResult::Invalid) {
-                                std::println("Reject: cycle at {},{}", x, y);
+                                // std::println("Reject: cycle at {},{} with tile {}", x, y, static_cast<int>(*tile));
                                 return false;
                             }
                             for (const auto& offset : offsets) {
@@ -419,10 +419,10 @@ public:
 
                                 auto result = getPossibleTiles(map, coord);
                                 if (result.size() == 0) {
-                                    std::println(
-                                        "Reject: {},{} w/offset {},{} has 0 valid tiles",
-                                        x, y, offset.x, offset.y
-                                    );
+                                    // std::println(
+                                    //     "Reject: {},{} w/offset {},{} has 0 valid tiles",
+                                    //     x, y, offset.x, offset.y
+                                    // );
                                     return false;
                                 }
                             }

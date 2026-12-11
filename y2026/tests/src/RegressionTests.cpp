@@ -72,5 +72,5 @@ TEST_CASE("Day 9 regression tests", "[Regression]") {
     Day9 d;
     d.parse();
     REQUIRE(std::get<uint64_t>(d.part1()) == 7968858132ull);
-    // REQUIRE(std::get<uint64_t>(d.part2()) == 0ull);
+    REQUIRE(std::get<uint64_t>(d.part2()) == 8735546897ull);
 }
