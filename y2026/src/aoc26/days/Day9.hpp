@@ -210,6 +210,21 @@ public:
         auto& set = isVertical ? connectsVertical : connectsHorizontal;
         return set.at(a).contains(b);
     }
+    std::pair<common::Vec2, common::Vec2> getConnectionTiles(const common::Vec2& pos, TileType t) {
+        static std::unordered_map<TileType, std::pair<common::Vec2, common::Vec2>> offsets {
+            { TileType::Horizontal, { { -1, 0 }, { 1, 0 } } },
+            { TileType::Vertical, { { 0, -1 }, { 0, 1 } } },
+            { TileType::TopLeftCorner, { { 0, -1 }, { -1, 0 } } },
+            { TileType::TopRightCorner, { { 0, -1 }, { 1, 0 } } },
+            { TileType::BotLeftCorner, { { 0, 1 }, { -1, 0 } } },
+            { TileType::BotRightCorner, { { 0, 1 }, { 1, 0 } } },
+        };
+
+        auto r = offsets.at(t);
+        return {
+            pos + r.first, pos + r.second
+        };
+    }
 
     bool legalInsertion(
         const decltype(map)& map,
@@ -369,6 +384,34 @@ public:
         }
     }
 
+    bool solvePart1(
+        decltype(map)& map,
+        bool part2 = false
+    ) {
+        size_t changes = 1;
+        while (changes != 0) {
+            changes = 0;
+            for (int64_t y = 0; y < height; ++y) {
+                for (int64_t x = 0; x < width; ++x) {
+                    auto tile = resolveLegalTiles(map, x, y);
+                    if (tile) {
+                        map.at(y).at(x) = *tile;
+                        ++changes;
+                        // std::println("CHANGE {},{}", x, y);
+
+                        if (part2) {
+                            auto result = isCycle(map, {x, y});
+                            if (result == CycleResult::Invalid) {
+                                return false;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        return true;
+    }
+
     void parse() override;
     common::Output part1() override;
     common::Output part2() override;
@@ -383,146 +426,56 @@ public:
         return out;
     }
 
+    enum class CycleResult {
+        None,
+        Invalid,
+        Full
+    };
 
-    bool dfs(
-        const decltype(map)& map,
-        std::unordered_set<common::Vec2, common::Vec2::Hash> visited,
+    CycleResult isCycle(
+        const std::vector<std::vector<Day9::TileType>>& map,
         common::Vec2 next
     ) {
-        const static std::vector<TileType> nextTile {
-            TileType::BotRightCorner,
-            TileType::BotLeftCorner,
-            TileType::TopRightCorner,
+        std::unordered_set<common::Vec2, common::Vec2::Hash> visited;
+        while (
+            map.at(next.y).at(next.x) != Day9::TileType::Damaged
+        ) {
+            if (visited.contains(next)) {
+                // Cycle
+                return (int64_t) visited.size() == width * height - obstruction ? CycleResult::Full : CycleResult::Invalid;
+            }
+            auto [a, b] = getConnectionTiles(next, map.at(next.y).at(next.x));
+
+            // auto source = visited.contains(a) ? a : b;
+            auto dest = visited.contains(a) ? b : a;
+
+            visited.insert(next);
+            next = dest;
+        }
+
+        return CycleResult::None;
+    }
+
+    std::vector<TileType> getPossibleTiles(
+        const decltype(map)& map,
+        const common::Vec2& point
+    ) {
+        std::vector<TileType> possibleTiles {
             TileType::TopLeftCorner,
-            TileType::Vertical,
+            TileType::TopRightCorner,
+            TileType::BotLeftCorner,
+            TileType::BotRightCorner,
             TileType::Horizontal,
+            TileType::Vertical,
         };
-        if (map.at(next.y).at(next.x) != TileType::Damaged) {
-            while (map.at(next.y).at(next.x) != TileType::Damaged) {
-                // std::println("Currently at {},{} ({})", next.x, next.y, static_cast<int>(map.at(next.y).at(next.x)));
-                // for (auto& v : visited) {
-                //     std::println("\tvisited {},{}", v.x, v.y);
-                // }
-                // every tile has two possible legal moves, which is fairly easy to identify
-
-
-                if (next == common::Vec2 { 0, 1 }) {
-                    // We (may) have reached the end
-                    if (
-                        (int64_t) visited.size() + 1 != width * height - obstruction
-                    ) {
-                        return false;
-                    }
-
-                    this->map = map;
-                    return true;
-                }
-
-                if (
-                    connects(value(map, next.x, next.y), value(map, next.x + 1, next.y), false)
-                    && !visited.contains({ next.x + 1, next.y })
-                ) {
-                    visited.insert(next);
-                    next = { next.x + 1, next.y };
-                    continue;
-                }
-                if (
-                    connects(value(map, next.x - 1, next.y), value(map, next.x, next.y), false)
-                    && !visited.contains({ next.x - 1, next.y })
-                ) {
-                    visited.insert(next);
-                    next = { next.x - 1, next.y };
-                    continue;
-                }
-
-                if (
-                    connects(value(map, next.x, next.y), value(map, next.x, next.y + 1), true)
-                    && !visited.contains({ next.x, next.y + 1 })
-                ) {
-                    visited.insert(next);
-                    next = { next.x, next.y + 1 };
-                    continue;
-                }
-                if (
-                    connects(value(map, next.x, next.y - 1), value(map, next.x, next.y), true)
-                    && !visited.contains({ next.x, next.y - 1 })
-                ) {
-                    visited.insert(next);
-                    next = { next.x, next.y - 1 };
-                    continue;
-                }
-
-                // print(map);
-
-                // std::println("Unreachable coords at {},{}", next.x, next.y);
-                // std::unreachable();
-                // Probably a cycle
-                return false;
+        std::erase_if(
+            possibleTiles,
+            [&](auto& v) {
+                return !this->legalInsertion(map, v, point.x, point.y);
             }
-        }
-        visited.insert(next);
+        );
 
-        // std::println("At damaged at {},{}", next.x, next.y);
-
-        assert(map.at(next.y).at(next.x) == TileType::Damaged);
-
-        for (const auto& tile : nextTile) {
-            if (!legalInsertion(map, tile, next.x, next.y)) {
-                // std::println(
-                //     "{} is not legal", static_cast<int>(tile)
-                // );
-                continue;
-            }
-            auto newMap = map;
-            newMap.at(next.y).at(next.x) = tile;
-
-            // print(newMap);
-            // std::this_thread::sleep_for(std::chrono::seconds(1));
-            
-            if (
-                connects(value(newMap, next.x, next.y), value(newMap, next.x + 1, next.y), false)
-                && !visited.contains({ next.x + 1, next.y })
-            ) {
-                auto result = dfs(newMap, visited, { next.x + 1, next.y });
-
-                if (result) {
-                    return true;
-                }
-            }
-            if (
-                connects(value(newMap, next.x - 1, next.y), value(newMap, next.x, next.y), false)
-                && !visited.contains({ next.x - 1, next.y })
-            ) {
-                auto result = dfs(newMap, visited, { next.x - 1, next.y });
-
-                if (result) {
-                    return true;
-                }
-            }
-            if (
-                connects(value(newMap, next.x, next.y - 1), value(newMap, next.x, next.y), true)
-                && !visited.contains({ next.x, next.y - 1 })
-            ) {
-                auto result = dfs(newMap, visited, { next.x, next.y - 1 });
-
-                if (result) {
-                    return true;
-                }
-            }
-
-            if (
-                connects(value(newMap, next.x, next.y), value(newMap, next.x, next.y + 1), true)
-                && !visited.contains({ next.x, next.y + 1 })
-            ) {
-                auto result = dfs(newMap, visited, { next.x, next.y + 1 });
-
-                if (result) {
-                    return true;
-                }
-            }
-        }
-
-        return false;
+        return possibleTiles;
     }
 };
 

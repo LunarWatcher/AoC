@@ -98,6 +98,10 @@ struct Vec2 {
     bool operator==(const Vec2& other) const {
         return other.x == x && other.y == y;
     }
+    bool operator<(const Vec2& other) const {
+        // TODO: &&?
+        return x < other.x || y < other.y;
+    }
 
     struct Hash {
         size_t operator() (const Vec2& vec) const {

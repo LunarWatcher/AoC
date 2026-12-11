@@ -11,6 +11,27 @@ TEST_CASE("Day 9, input 1", "[D9]") {
     REQUIRE(std::get<uint64_t>(d.part2()) == 2663193);
 }
 
+TEST_CASE("Post-p1 validation", "[D9]") {
+    Day9 d("test/day9.1.txt");
+    d.parse();
+
+    REQUIRE(std::get<uint64_t>(d.part1()) == 1853455);
+
+    for (int64_t x = 0; x < d.width; ++x) {
+        for (int64_t y = 0; y < d.height; ++y) {
+            if (d.map.at(y).at(x) != Day9::TileType::Damaged) {
+                continue;
+            }
+
+            INFO("x,y=" << x << "," << y);
+            REQUIRE(
+                d.getPossibleTiles(
+                    d.map, { x, y }
+                ).size() > 1
+            );
+        }
+    }
+}
 
 TEST_CASE("Day 9, input 1, internal validation", "[D9]") {
     Day9 d("test/day9.1.txt");
@@ -109,6 +130,53 @@ TEST_CASE("Day 9, input 1, internal validation", "[D9]") {
     SECTION("Misc") {
         REQUIRE(
             d.connects(Day9::TileType::Horizontal, Day9::TileType::BotLeftCorner, false)
+        );
+    }
+}
+
+TEST_CASE("Loop detection") {
+    Day9 d("test/day9.1-illegalsolve.txt");
+    d.parse();
+
+    for (int64_t x = 4; x < d.width; ++x) {
+        for (int64_t y = d.height - 2; y < d.height; ++y) {
+            INFO("x,y=" << x << "," << y);
+            REQUIRE(
+                d.isCycle(
+                    d.map,
+                    { x, y }
+                ) == Day9::CycleResult::Invalid
+            );
+        }
+    }
+}
+
+TEST_CASE("Connection derivation", "[D9]") {
+    Day9 d("day9.txt");
+
+    SECTION("BotRightCorner") {
+        auto [a, b] = d.getConnectionTiles(
+            { 0, 0 }, Day9::TileType::BotRightCorner
+        );
+
+        REQUIRE(
+            a == common::Vec2 { 0, 1 }
+        );
+        REQUIRE(
+            b == common::Vec2 { 1, 0 }
+        );
+    }
+
+    SECTION("BotLeftCorner") {
+        auto [a, b] = d.getConnectionTiles(
+            { 1, 0 }, Day9::TileType::BotLeftCorner
+        );
+
+        REQUIRE(
+            a == common::Vec2 { 1, 1 }
+        );
+        REQUIRE(
+            b == common::Vec2 { 0, 0 }
         );
     }
 }
