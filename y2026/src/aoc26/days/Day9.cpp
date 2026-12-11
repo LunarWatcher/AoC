@@ -1,5 +1,8 @@
 #include "Day9.hpp"
 #include "common/loader/Loader.hpp"
+#include <cassert>
+#include <optional>
+#include <queue>
 #include <utility>
 #include <print>
 
@@ -8,10 +11,12 @@ namespace aoc2026 {
 void Day9::parse() {
     this->map = common::Loader::loadMap<TileType>(
         path,
-        [](char ch) {
+        [&](char ch) {
             switch (ch) {
-            case '#':
+            case '#': {
+                ++obstruction;
                 return TileType::Obstruction;
+            }
             case '.':
                 return TileType::Damaged;
             case '|':
@@ -37,7 +42,7 @@ void Day9::parse() {
 }
 
 common::Output Day9::part1() {
-    auto map = this->map;
+    // auto map = this->map;
     // Always pre-add the corners. This means we don't need to explicitly look for obstructions
     // map.at(0).at(0) = TileType::BotRightCorner;
     // map.at(width - 1).at(0) = TileType::BotLeftCorner;
@@ -59,55 +64,20 @@ common::Output Day9::part1() {
         }
     }
 
-    // for (const auto& row : map) {
-    //     for (const auto& tile : row) {
-    //         switch (tile) {
-    //         case TileType::Obstruction:
-    //             std::print("#");
-    //             break;
-    //         case TileType::Damaged:
-    //             std::print(".");
-    //             break;
-    //         case TileType::Vertical:
-    //             std::print("|");
-    //             break;
-    //         case TileType::Horizontal:
-    //             std::print("-");
-    //             break;
-    //         case TileType::BotRightCorner:
-    //             std::print("F");
-    //             break;
-    //         case TileType::BotLeftCorner:
-    //             std::print("7");
-    //             break;
-    //         case TileType::TopRightCorner:
-    //             std::print("L");
-    //             break;
-    //         case TileType::TopLeftCorner:
-    //             std::print("J");
-    //             break;
-    //         }
-    //     }
-    //     std::println();
-    // }
+    print(map);
 
-    uint64_t out = 0;
-    for (int64_t y = 0; y < height; ++y) {
-        for (int64_t x = 0; x < width; ++x) {
-            out += getPrintTime(map, x, y);
-        }
-    }
-    return out;
+    return score(map);
 }
 
+
 common::Output Day9::part2() {
-    uint64_t out = 0;
-    for (int64_t y = 0; y < height; ++y) {
-        for (int64_t x = 0; x < width; ++x) {
-            out += getPrintTime(map, x, y);
-        }
-    }
-    return out;
+    return "This implementation will not return in the lifetime of the universe probably";
+
+    [[maybe_unused]]
+    bool result = dfs(map, {{0, 0}}, {1, 0});
+
+    // assert(result);
+    return score(map);
 }
 
 }

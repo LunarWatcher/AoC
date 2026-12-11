@@ -8,6 +8,7 @@ TEST_CASE("Day 9, input 1", "[D9]") {
     d.parse();
 
     REQUIRE(std::get<uint64_t>(d.part1()) == 1853455);
+    REQUIRE(std::get<uint64_t>(d.part2()) == 2663193);
 }
 
 
@@ -102,6 +103,12 @@ TEST_CASE("Day 9, input 1, internal validation", "[D9]") {
         );
         REQUIRE(
             (*d.resolveLegalTiles(d.map, d.width - 1, d.height - 2)) == Day9::TileType::BotLeftCorner
+        );
+    }
+
+    SECTION("Misc") {
+        REQUIRE(
+            d.connects(Day9::TileType::Horizontal, Day9::TileType::BotLeftCorner, false)
         );
     }
 }
