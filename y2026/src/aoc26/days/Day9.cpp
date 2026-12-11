@@ -198,7 +198,6 @@ common::Output Day9::part2() {
                     }
                     kill.insert(p);
                     legalMap = newMap;
-                    break;
                 invalid:
                 }
 
