@@ -1,5 +1,6 @@
 #pragma once
 
+#include <bits/sat_arith.h>
 #include <common/Day.hpp>
 #include <utility>
 #include <vector>
@@ -22,7 +23,7 @@ public:
         int64_t value;
         CondOp op;
 
-        bool eval(int64_t acc) const {
+        bool eval(const int64_t& acc) const {
             switch (op) {
             case CondOp::GreaterThan:
                 return acc > value;
@@ -47,10 +48,12 @@ public:
 
             switch (op) {
             case Op::Add:
-                acc += value;
+                // acc += value;
+                acc = std::saturating_add(acc, value);
                 break;
             case Op::Subtract:
-                acc = value - acc;
+                // acc = value - acc;
+                acc = std::saturating_sub(value, acc);
                 break;
             default:
                 std::unreachable();
