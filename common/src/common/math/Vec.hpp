@@ -6,6 +6,7 @@
 #include <cstdlib>
 #include <limits>
 #include <ostream>
+#include <vector>
 namespace common {
 
 struct Direction {
@@ -98,17 +99,24 @@ struct Vec2 {
     bool operator==(const Vec2& other) const {
         return other.x == x && other.y == y;
     }
-    bool operator<(const Vec2& other) const {
-        // TODO: &&?
-        return x < other.x || y < other.y;
-    }
 
     struct Hash {
         size_t operator() (const Vec2& vec) const {
             // Good enough for most my use. The actual vec values are realistically never gonna be high enough or
             // conflicting enough for this to be an issue
             size_t out = (size_t) vec.y;
-            out = ((size_t) vec.x) << 32;
+            out |= ((size_t) vec.x) << 32;
+            return out;
+        }
+        size_t operator()(const std::vector<Vec2>& container) const {
+            size_t out = 0;
+
+            for (size_t i = 0; i < container.size(); ++i) {
+                const auto& vec = container.at(i);
+                size_t tmp = (size_t) vec.y * (i + 1);
+                tmp |= ((size_t) vec.x * (i + 1)) << 32;
+                out += tmp;
+            }
             return out;
         }
     };

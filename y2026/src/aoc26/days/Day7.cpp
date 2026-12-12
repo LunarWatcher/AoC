@@ -224,7 +224,7 @@ common::Output Day7::part2() {
 
     const auto& mat = system.getRaw();
 
-    common::Vec2 point;
+    common::Vec2 point{-1,-1};
     for (const auto& row : mat) {
         auto x = row.at(matPos.at("X"));
         if (x != 0) {

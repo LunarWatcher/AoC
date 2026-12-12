@@ -145,6 +145,42 @@ std::vector<std::vector<T>> loadMap(
 }
 
 template <typename T>
+std::vector<std::vector<std::vector<T>>> loadMultiMap(
+    const std::filesystem::path& input,
+    std::function<T(char)> parser
+) {
+    std::ifstream f(input);
+    if (!f) {
+        throw std::runtime_error("Failed to find " + input.string());
+    }
+
+    std::vector<std::vector<std::vector<T>>> out;
+    std::vector<std::vector<T>> intermediate;
+    std::vector<T> line;
+    char ch;
+    while (f >> ch) {
+        line.push_back(parser(ch));
+        if (f.peek() == '\n') {
+            intermediate.push_back(line);
+            line.clear();
+            f.ignore();
+            if (f.peek() == '\n') {
+                out.push_back(intermediate);
+                intermediate.clear();
+                f.ignore();
+            }
+        }
+    }
+    if (!line.empty()) {
+        intermediate.push_back(line);
+    }
+    if (!intermediate.empty()) {
+        out.push_back(intermediate);
+    }
+    return out;
+}
+
+template <typename T>
 std::vector<T> loadMapAsObjectList(
     const std::filesystem::path& input,
     const std::function<bool(char)>& parser

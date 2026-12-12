@@ -43,15 +43,6 @@ void Day9::parse() {
 }
 
 common::Output Day9::part1() {
-    // auto map = this->map;
-    // Always pre-add the corners. This means we don't need to explicitly look for obstructions
-    // map.at(0).at(0) = TileType::BotRightCorner;
-    // map.at(width - 1).at(0) = TileType::BotLeftCorner;
-    // map.at(0).at(map.size() - 1) = TileType::TopRightCorner;
-    // map.at(width - 1).at(map.size() - 1) = TileType::TopLeftCorner;
-
-    // print(map);
-    //
     solvePart1(map);
 
     return score(map);
@@ -163,35 +154,12 @@ common::Output Day9::part2() {
                             goto invalid;
                         }
                     }
-                    // I don't think this is necessary since we cycle check every piece we insert both here and in
-                    // solvePart1
-                    // for (int64_t x = 0; x < width; ++x) {
-                    //     for (int64_t y = 0; y < height; ++y) {
-                    //         if (
-                    //             map.at(y).at(x) == TileType::Damaged
-                    //             || map.at(y).at(x) == TileType::Obstruction
-                    //         ) {
-                    //             continue;
-                    //         }
-                    //         auto result = isCycle(newMap, { x, y });
-                            
-                    //         if (result == CycleResult::Full) {
-                    //             goto done;
-                    //         } else if (result == CycleResult::Invalid) {
-                    //             // std::println("Found cycle at {},{}", x, y);
-                    //             // print(newMap);
-                    //             goto invalid;
-                    //         }
-                    //     }
-                    // }
                     {
                         auto result = isCycle(newMap, { p.x, p.y });
                         if (result == CycleResult::Invalid) {
                             continue;
                         }
                     }
-
-                    // std::println("Found possible legal at {},{}", p.x, p.y);
 
                     if (legalMap.has_value()) {
                         goto nope;
@@ -204,8 +172,6 @@ common::Output Day9::part2() {
                     map = *legalMap;
                     ++changes;
                     kill.insert(p);
-                    // std::println("boop");
-                    // break;
                 }
 
             nope:
@@ -221,19 +187,8 @@ common::Output Day9::part2() {
             [&](auto& v) -> bool { return kill.contains(v); }
         );
 
-        // std::println("{} remain (changed {})", damaged.size(), changes);
-        // print(map);
     }
-    // print(map);
-    // for (auto d : damaged) {
-    //     std::println("Remaining damaged: {},{}", d.x, d.y);
-    // }
     assert(damaged.size() == 0);
-    // assert(groups.remaining == 1);
-
-    // print(map);
-
-    // assert(result);
     return score(map);
 }
 

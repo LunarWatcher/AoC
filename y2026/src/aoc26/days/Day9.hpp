@@ -346,12 +346,11 @@ public:
         mask |= ((int) topExpectsTile) << 1;
         mask |= ((int) botExpectsTile) << 0;
         // std::println("\tstrong mask {},{},{},{}", leftExpectsTile, rightExpectsTile, topExpectsTile, botExpectsTile);
-        
+
         it = conv.find(mask);
         if (it != conv.end()) {
             return it->second;
         }
-        
 
         return std::nullopt;
     }
@@ -373,16 +372,16 @@ public:
                     std::print("-");
                     break;
                 case TileType::BotRightCorner:
-                    std::print("F");
+                    std::print("╭");
                     break;
                 case TileType::BotLeftCorner:
-                    std::print("7");
+                    std::print("╮");
                     break;
                 case TileType::TopRightCorner:
-                    std::print("L");
+                    std::print("╰");
                     break;
                 case TileType::TopLeftCorner:
-                    std::print("J");
+                    std::print("╯");
                     break;
                 }
             }
