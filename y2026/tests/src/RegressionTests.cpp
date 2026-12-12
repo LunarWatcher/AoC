@@ -2,6 +2,7 @@
 
 #include "aoc26/days/Day1.hpp"
 #include "aoc26/days/Day10.hpp"
+#include "aoc26/days/Day11.hpp"
 #include "aoc26/days/Day2.hpp"
 #include "aoc26/days/Day3.hpp"
 #include "aoc26/days/Day4.hpp"
@@ -81,4 +82,11 @@ TEST_CASE("Day 10 regression tests", "[Regression]") {
     d.parse();
     REQUIRE(std::get<uint64_t>(d.part1()) == 39510761472ull);
     REQUIRE(std::get<uint64_t>(d.part2()) == 951962700ull);
+}
+
+TEST_CASE("Day 11 regression tests", "[Regression]") {
+    Day11 d;
+    d.parse();
+    REQUIRE(std::get<int64_t>(d.part1()) == 144239902ll);
+    // REQUIRE(std::get<uint64_t>(d.part2()) == 951962700ull);
 }

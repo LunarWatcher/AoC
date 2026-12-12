@@ -9,6 +9,7 @@ add_executable(tests-2026
     src/Day8Tests.cpp
     src/Day9Tests.cpp
     src/Day10Tests.cpp
+    src/Day11Tests.cpp
     # ADD_TEST_SOURCE
 
     # Exists to allow for improvements without needing to manually check new answers.
