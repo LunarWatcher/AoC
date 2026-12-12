@@ -111,10 +111,13 @@ struct Vec2 {
         size_t operator()(const std::vector<Vec2>& container) const {
             size_t out = 0;
 
+            // TODO: Changing this hashing function causes some rather significant performance gains in 2026d10p2. The
+            // current version sliced off 200ms compared to the +1 variant
+            // I assume there are collisions still, though I don't entirely know how to verify.
             for (size_t i = 0; i < container.size(); ++i) {
                 const auto& vec = container.at(i);
-                size_t tmp = (size_t) vec.y * (i + 1);
-                tmp |= ((size_t) vec.x * (i + 1)) << 32;
+                size_t tmp = (size_t) vec.y * (1 + vec.y + i);
+                tmp |= ((size_t) vec.x * (1 + vec.x + i)) << 32;
                 out += tmp;
             }
             return out;

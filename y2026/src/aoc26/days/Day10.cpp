@@ -107,7 +107,9 @@ common::Output Day10::part2() {
         const auto& map = maps.at(mapIdx);
         const auto& bots = this->robots.at(mapIdx);
         const auto& shelters = this->shelters.at(mapIdx);
-        int64_t sum = 0;
+        const auto& distances = this->distances.at(mapIdx);
+
+        std::vector<AStarData> tmp;
         std::priority_queue<
             AStarData,
             std::vector<AStarData>,
@@ -119,8 +121,8 @@ common::Output Day10::part2() {
 
                 size_t maxA = 0, maxB = 0;
                 for (size_t i = 0; i < a.currRobotPositions.size(); ++i) {
-                    maxA = std::max(maxA, this->distances.at(mapIdx).at(a.currRobotPositions.at(i)));
-                    maxB = std::max(maxB, this->distances.at(mapIdx).at(b.currRobotPositions.at(i)));
+                    maxA = std::max(maxA, distances.at(a.currRobotPositions.at(i)));
+                    maxB = std::max(maxB, distances.at(b.currRobotPositions.at(i)));
                 }
                 return maxA + a.moves.size() > maxB + b.moves.size();
             }
@@ -130,20 +132,18 @@ common::Output Day10::part2() {
                 bots, {}
         });
 
+        // TODO: I believe the hashing is what slows this day down. I don't have a good way to solve this though.
+        // The hash is as good as it's going to get 
         std::unordered_map<
             std::vector<common::Vec2>,
             std::vector<common::Constants::NonHorizontalMoves>,
             common::Vec2::Hash
         > knownMoves;
-
         knownMoves[bots] = {};
         
         while (!q.empty()) {
-            // std::println("{}/{}",  q.size(), knownMoves.size());
             auto curr = q.top();
-            // auto curr = q.front();
             q.pop();
-            // std::println("{}/{}/{}", curr.moves.size(), q.size(), knownMoves.size());
 
             for (const auto& dir : common::Constants::NonHorizontalMoveVec) {
                 const auto& offset = common::Constants::NonHorizontal2DGridOffsets.at(static_cast<int>(dir));
@@ -152,8 +152,6 @@ common::Output Day10::part2() {
                 newMoves.push_back(dir);
 
                 auto newRobots = curr.currRobotPositions;
-
-                // std::println("{}", newRobots.size());
 
                 for (auto& robot : newRobots) {
                     auto newPos = robot + offset;
@@ -165,7 +163,7 @@ common::Output Day10::part2() {
                 }
 
                 if (newRobots == shelters) {
-                    sum += newMoves.size();
+                    out *= newMoves.size();
                     // std::println("PUSH {}", sum);
                     goto done;
                 }
@@ -186,8 +184,6 @@ common::Output Day10::part2() {
         done:
             break;
         }
-        // assert(sum > 0);
-        out *= sum;
     }
     return out;
 }
